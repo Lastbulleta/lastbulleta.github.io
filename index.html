@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-q1a1EFZyBkuc7OJr9maSzqZdecoLYEY+Zx7oXfeZ12w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-YNbgTgvUKHkh8jSVtBi1BwlbEZZnk4rjHBJ9/jdCOvY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أَثَر - القرآن الكريم والأذكار</title>
@@ -1289,7 +1289,6 @@
   .mushaf-page.m15 .ml-head span::before{right:0.7em;} .mushaf-page.m15 .ml-head span::after{left:0.7em;}
 
 
-
   .asma-by{font-size:.9rem; margin:6px 0 2px; color:var(--teal-deep, #0A5A4D); font-weight:700;}
 
   /* ---- Rajab: the benefit of the day on the home screen ---- */
@@ -1300,7 +1299,19 @@
   .rajab-card .rj-title{font-weight:800; font-size:1.05rem; color:var(--teal-deep); margin-bottom:4px;}
   .rajab-card .rj-text{font-family:"Amiri", serif; font-size:1.08rem; line-height:2;}
 
+  /* ---- a small card to pray for Fatima Ahmed and Hamed Abdel-Fattah (Wirdi only) ---- */
+  .rahma-card{margin:0 0 14px; padding:10px 14px; border-radius:16px; background:var(--paper-2); border:1px solid var(--paper-3); font-size:.9rem;}
+  .rahma-card .rh-names{display:flex; flex-wrap:wrap; gap:4px 14px; font-weight:700; color:var(--teal-deep); font-size:.92rem;}
+  .rahma-card .rh-names i{font-style:normal; font-weight:400; font-size:.78rem; color:var(--ink-soft);}
+  .rahma-card .rh-dua{margin:6px 0; line-height:1.8; font-family:"Amiri", serif; font-size:1rem; transition:opacity .2s;}
+  .rahma-card .rh-dua.swap{opacity:0;}
+  .rahma-card .rh-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .rahma-card .rh-count{font-size:.78rem; color:var(--ink-soft);}
+  .rahma-card .rh-amen{border:0; border-radius:99px; padding:5px 14px; background:var(--teal); color:#fff; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer;}
+
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7697,7 +7708,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "03dafc7e5921", verChecked = 0;
+  var WIRDI_BUILD = "6294b66e7e97", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
